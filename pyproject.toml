@@ -1,0 +1,46 @@
+[project]
+name = "ytphone"
+version = "1.0.0"
+description = "Download YouTube videos and playlists, then beam them to your phone over Wi-Fi with a QR code."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["youtube", "yt-dlp", "mp3", "tui", "textual", "qr-code", "wifi-transfer"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+dependencies = [
+    "textual>=1.0",
+    "yt-dlp[default,deno]>=2025.11.12",
+    "qrcode>=7.4",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "UP"]
+ignore = ["E701", "B023"]
+
+[project.scripts]
+ytphone = "ytphone:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["ytphone"]
