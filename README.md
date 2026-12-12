@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="ytphone — YouTube to your phone over Wi-Fi. No cables, no cloud, no app.">
+  <img src="./assets/readme/hero.svg" width="100%" alt="ytphone hero: paste a link, press GO, scan the QR with your phone. Right side mirrors the real app first screen.">
 </p>
 
 # ytphone
@@ -9,12 +9,9 @@
 Paste a video or playlist link. It downloads, converts to MP3 (or MP4), and shows a QR code.
 Scan it with your phone camera and the file lands in your downloads.
 
-> Motion version of the hero: [`assets/readme/hero.gif`](./assets/readme/hero.gif) (same story, animated phases —
-> static SVG above stays the fallback).
-
 ## Proof
 
-Real TUI panels captured offline with the Textual pilot (staged data, no network):
+These are real captures from the app itself (Textual pilot, offline, staged playlist data) — not mockups:
 
 <p align="center">
   <img src="./assets/readme/state-link.svg" width="100%" alt="LINK state: paste a YouTube video or playlist link and press Enter">
@@ -33,22 +30,6 @@ Real TUI panels captured offline with the Textual pilot (staged data, no network
 </p>
 
 *`state-serve.svg` uses a staged illustrative address. Your run shows your real LAN address (see `ytphone --doctor`).*
-
-## How it works
-
-<p align="center">
-  <img src="./assets/readme/workflow.svg" width="100%" alt="How ytphone works: link to download with yt-dlp and Deno, convert with ffmpeg, pack a zip, serve on the LAN, scan the QR with the phone">
-</p>
-
-```
-link ─► yt-dlp (+ Deno solves YouTube's JS challenge) ─► ffmpeg (MP3 + cover art + tags)
-     ─► zip (stored, no recompression) ─► tiny HTTP server on your LAN ─► QR code ─► phone
-```
-
-- **UI:** [Textual](https://textual.textualize.io) — one file: [`ytphone.py`](ytphone.py)
-- **Downloads:** [yt-dlp](https://github.com/yt-dlp/yt-dlp) with `yt-dlp-ejs` and [Deno](https://deno.com) for YouTube's 2025+ JS challenges
-- **Wi-Fi address:** picks your real Wi-Fi/Ethernet adapter and skips WSL, Hyper-V and VPN adapters
-- **Phone transfers resume:** the server supports `Range` requests, so a dropped 300 MB zip carries on where it stopped
 
 ## It never just spins
 
@@ -153,9 +134,9 @@ uv run ruff check .
 
 `run.bat` does the same as `uv run ytphone` and opens it in Windows Terminal, if you'd rather double-click.
 
-README visuals live in [`assets/readme/`](assets/readme/): `hero.svg` (static source and fallback),
-`hero.gif` + `hero-motion.json` (approved motion), `workflow.svg`, and `state-*.svg` proof panels.
-The previous `docs/screenshot.svg` is superseded but left in place.
+Stack: [Textual](https://textual.textualize.io) single-file TUI · [yt-dlp](https://github.com/yt-dlp/yt-dlp) + [Deno](https://deno.com) · ffmpeg · tiny LAN server with `Range` resume · Wi-Fi picker skips WSL/Hyper-V/VPN adapters.
+
+README visuals live in [`assets/readme/`](assets/readme/): `hero.svg` and `state-*.svg` proof panels.
 
 ## Legal
 

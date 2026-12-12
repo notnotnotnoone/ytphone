@@ -2,7 +2,7 @@
      width="1200" height="380" viewBox="0 0 1200 380"
      role="img" aria-labelledby="title desc">
   <title id="title">ytphone — YouTube to your phone over Wi-Fi</title>
-  <desc id="desc">Windows TUI that downloads YouTube video or playlist and serves it on your LAN as a QR code for your phone. No cables, no cloud, no app.</desc>
+  <desc id="desc">Windows Textual TUI. Paste a YouTube link, press GO, scan the QR with your phone. No cables, no cloud, no app. Right shows the real app first screen.</desc>
 
   <defs>
     <linearGradient id="bannerGrad" x1="0" y1="0" x2="1" y2="0">
@@ -22,48 +22,48 @@
     <text x="0" y="118" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" fill="#f4f2ed">YouTube &#8594; your phone, over Wi-Fi.</text>
     <text x="0" y="148" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" fill="#a4a4a2">No cables, no cloud, no app.</text>
 
-    <g id="phases" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20">
+    <g id="phases" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20">
       <circle cx="8" cy="182" r="7" fill="#00ffa3"/>
       <text x="24" y="189" fill="#f4f2ed">FETCH</text>
-      <text x="110" y="189" fill="#454850">──</text>
-      <circle cx="150" cy="182" r="7" fill="#7c5cff"/>
-      <text x="166" y="189" fill="#f4f2ed">DOWNLOAD</text>
-      <text x="286" y="189" fill="#454850">──</text>
-      <circle cx="326" cy="182" r="7" fill="#ff3d81"/>
-      <text x="342" y="189" fill="#f4f2ed">PACK</text>
-      <text x="402" y="189" fill="#454850">──</text>
-      <circle cx="442" cy="182" r="7" fill="none" stroke="#ffb020" stroke-width="2.5"/>
-      <text x="458" y="189" fill="#f4f2ed">SERVE</text>
+      <text x="112" y="189" fill="#454850">--</text>
+      <circle cx="152" cy="182" r="7" fill="#7c5cff"/>
+      <text x="168" y="189" fill="#f4f2ed">DOWNLOAD</text>
+      <text x="288" y="189" fill="#454850">--</text>
+      <circle cx="328" cy="182" r="7" fill="#ff3d81"/>
+      <text x="344" y="189" fill="#f4f2ed">PACK</text>
+      <text x="404" y="189" fill="#454850">--</text>
+      <circle cx="444" cy="182" r="7" fill="none" stroke="#ffb020" stroke-width="2.5"/>
+      <text x="460" y="189" fill="#f4f2ed">SERVE</text>
     </g>
 
-    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20">
       <rect x="0" y="212" width="560" height="44" rx="12" fill="#12151d" stroke="#1a1e29" stroke-width="2"/>
-      <text x="16" y="240" fill="#00ffa3">LINK &#8594; PROGRESS &#8594; QR &#8594; PHONE</text>
+      <text x="16" y="241" fill="#f4f2ed">paste link &#8594; GO &#8594; scan QR &#8594; done</text>
     </g>
-    <text x="0" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#6b6c6f">MIT · Python 3.10+ · Textual · yt-dlp + Deno · 26 offline tests</text>
+    <text x="0" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#6b6c6f">MIT · Python 3.10+ · Textual · 26 offline tests</text>
   </g>
 
-  <!-- right: proof — terminal + QR motif -->
-  <g id="project-proof" transform="translate(730 44)">
-    <rect x="0" y="0" width="414" height="292" rx="14" fill="#12151d" stroke="#00ffa3" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- right: the ACTUAL app first screen, faithfully miniaturized -->
+  <g id="real-tui" transform="translate(730 44)">
+    <rect x="0" y="0" width="414" height="292" rx="14" fill="#12151d" stroke="#1a1e29" stroke-width="2"/>
     <circle cx="28" cy="26" r="7" fill="#ff5f57"/>
     <circle cx="50" cy="26" r="7" fill="#febc2e"/>
     <circle cx="72" cy="26" r="7" fill="#28c840"/>
-    <text x="100" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#6b6c6f">ytphone — LINK · PROGRESS · SERVE</text>
+    <text x="100" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#6b6c6f">ytphone</text>
     <line x1="0" y1="48" x2="414" y2="48" stroke="#1a1e29" stroke-width="2"/>
 
-    <text x="24" y="86" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" fill="#f4f2ed">paste link &#8594; <tspan fill="#00ffa3" font-weight="bold">GO &#9656;</tspan></text>
-    <rect x="24" y="102" width="366" height="14" rx="7" fill="#1a1e29"/>
-    <rect x="24" y="102" width="228" height="14" rx="7" fill="url(#bannerGrad)"/>
-    <text x="24" y="142" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#a4a4a2">TRACK <tspan fill="#f4f2ed" font-weight="bold">4/12 · 62%</tspan>   SPEED <tspan fill="#f4f2ed" font-weight="bold">3.20 MiB/s</tspan></text>
-
-    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" letter-spacing="2">
-      <text x="24" y="188" fill="#f4f2ed">█▄▀ █▀▄ ▄█▀</text>
-      <text x="24" y="216" fill="#7c5cff">▀█▄ ▄▀█ █▄▀</text>
-      <text x="24" y="244" fill="#00ffa3">▄▀█ █▄▀ ▀▄█</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="url(#bannerGrad)" font-weight="bold">
+      <text x="24" y="84">|=| YT - PHONE</text>
+      <text x="24" y="108">|--&gt; beam it</text>
     </g>
-    <text x="210" y="188" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" fill="#f4f2ed">SCAN WITH</text>
-    <text x="210" y="216" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" fill="#f4f2ed">YOUR PHONE</text>
-    <text x="210" y="244" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#ffb020">same Wi-Fi · tap to save</text>
+    <text x="24" y="134" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-style="italic" fill="#a4a4a2">download - convert - beam to your phone</text>
+
+    <rect x="24" y="152" width="252" height="40" rx="8" fill="#0b0d12" stroke="#1a1e29" stroke-width="2"/>
+    <text x="38" y="179" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#6b6c6f">paste link...</text>
+    <rect x="286" y="152" width="104" height="40" rx="8" fill="#ff3d81"/>
+    <text x="310" y="179" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="bold" fill="#ffffff">GO &gt;</text>
+
+    <text x="24" y="228" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#454850">o FETCH  --  o DOWNLOAD  --  o PACK  --  o SERVE</text>
+    <text x="24" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#6b6c6f">q quit - F2 MP3/MP4 - F3 cookies - d details</text>
   </g>
 </svg>
