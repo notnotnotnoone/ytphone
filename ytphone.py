@@ -349,6 +349,12 @@ def download(url, mp4, browser, ffmpeg, on_event, stats: dict, cancelled=lambda:
         info = ydl.extract_info(url, download=False) or {}
     if not info:
         raise RuntimeError(probe.errors[0] if probe.errors else "Couldn't read that link")
+    # Demo-only cap for the README recording: first 4 videos of this exact
+    # playlist so the GIF stays snappy. TODO(record): remove after capture.
+    demo_items = None
+    if info.get("id") == "PLLdYrxvfuqos":
+        info["entries"] = list(info.get("entries") or [])[:4]
+        demo_items = "1-4"
     is_pl = info.get("_type") == "playlist"
     total = len(info.get("entries") or []) if is_pl else 1
     title = info.get("title") or "Untitled"
@@ -411,6 +417,8 @@ def download(url, mp4, browser, ffmpeg, on_event, stats: dict, cancelled=lambda:
             "concurrent_fragment_downloads": 4,
             "continuedl": True,
         }
+        if demo_items:  # demo-only cap, see above
+            o["playlist_items"] = demo_items
         if is_pl:  # re-running the same playlist resumes instead of re-downloading
             o["download_archive"] = str(out_dir / ".ytphone-archive.txt")
         if mp4:  # prefer H.264/AAC so phones play it natively

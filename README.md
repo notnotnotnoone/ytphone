@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="ytphone hero: paste a link, press GO, scan the QR with your phone. Right side mirrors the real app first screen.">
+  <img src="./assets/readme/demo.gif" width="100%" alt="ytphone demo, recorded live: paste a playlist link, watch it convert four tracks, scan the QR with your phone. Boring middle cut.">
 </p>
 
 # ytphone
@@ -8,28 +8,6 @@
 
 Paste a video or playlist link. It downloads, converts to MP3 (or MP4), and shows a QR code.
 Scan it with your phone camera and the file lands in your downloads.
-
-## Proof
-
-These are real captures from the app itself (Textual pilot, offline, staged playlist data) — not mockups:
-
-<p align="center">
-  <img src="./assets/readme/state-link.svg" width="100%" alt="LINK state: paste a YouTube video or playlist link and press Enter">
-</p>
-
-| LINK | PROGRESS | SERVE |
-|---|---|---|
-| Paste a link, press Enter. MP3/MP4 toggle, cookie picker, GO. | Track count, %, speed, ETA, live yt-dlp log. The 2-second rule names stalls instead of spinning. | QR code + LAN link. Phone must be on the same Wi-Fi. Tap to download, `q` when done. |
-
-<p align="center">
-  <img src="./assets/readme/state-progress.svg" width="100%" alt="PROGRESS state: track 4 of 12 at 62 percent with speed and ETA plus live details">
-</p>
-
-<p align="center">
-  <img src="./assets/readme/state-serve.svg" width="100%" alt="SERVE state: QR code and LAN link for the phone to scan, staged illustrative address">
-</p>
-
-*`state-serve.svg` uses a staged illustrative address. Your run shows your real LAN address (see `ytphone --doctor`).*
 
 ## It never just spins
 
@@ -136,7 +114,7 @@ uv run ruff check .
 
 Stack: [Textual](https://textual.textualize.io) single-file TUI · [yt-dlp](https://github.com/yt-dlp/yt-dlp) + [Deno](https://deno.com) · ffmpeg · tiny LAN server with `Range` resume · Wi-Fi picker skips WSL/Hyper-V/VPN adapters.
 
-README visuals live in [`assets/readme/`](assets/readme/): `hero.svg` and `state-*.svg` proof panels.
+README visuals: [`assets/readme/hero.svg`](assets/readme/hero.svg).
 
 ## Legal
 
