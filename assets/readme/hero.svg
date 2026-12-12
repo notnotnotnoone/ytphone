@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="380" viewBox="0 0 1200 380"
+     role="img" aria-labelledby="title desc">
+  <title id="title">ytphone — YouTube to your phone over Wi-Fi</title>
+  <desc id="desc">Windows TUI that downloads YouTube video or playlist and serves it on your LAN as a QR code for your phone. No cables, no cloud, no app.</desc>
+
+  <defs>
+    <linearGradient id="bannerGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00ffa3"/>
+      <stop offset="0.5" stop-color="#7c5cff"/>
+      <stop offset="1" stop-color="#ff3d81"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="380" rx="26" fill="#0b0d12"/>
+  <rect x="1.5" y="1.5" width="1197" height="377" rx="25" fill="none" stroke="#1a1e29" stroke-width="3"/>
+
+  <!-- left: title block -->
+  <g id="title-block" transform="translate(56 44)">
+    <text x="0" y="0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" fill="#a4a4a2" letter-spacing="3">WINDOWS TUI · SINGLE FILE</text>
+    <text x="0" y="78" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="72" font-weight="800" fill="#f4f2ed">ytphone</text>
+    <text x="0" y="118" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" fill="#f4f2ed">YouTube &#8594; your phone, over Wi-Fi.</text>
+    <text x="0" y="148" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" fill="#a4a4a2">No cables, no cloud, no app.</text>
+
+    <g id="phases" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20">
+      <circle cx="8" cy="182" r="7" fill="#00ffa3"/>
+      <text x="24" y="189" fill="#f4f2ed">FETCH</text>
+      <text x="110" y="189" fill="#454850">──</text>
+      <circle cx="150" cy="182" r="7" fill="#7c5cff"/>
+      <text x="166" y="189" fill="#f4f2ed">DOWNLOAD</text>
+      <text x="286" y="189" fill="#454850">──</text>
+      <circle cx="326" cy="182" r="7" fill="#ff3d81"/>
+      <text x="342" y="189" fill="#f4f2ed">PACK</text>
+      <text x="402" y="189" fill="#454850">──</text>
+      <circle cx="442" cy="182" r="7" fill="none" stroke="#ffb020" stroke-width="2.5"/>
+      <text x="458" y="189" fill="#f4f2ed">SERVE</text>
+    </g>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">
+      <rect x="0" y="212" width="560" height="44" rx="12" fill="#12151d" stroke="#1a1e29" stroke-width="2"/>
+      <text x="16" y="240" fill="#00ffa3">LINK &#8594; PROGRESS &#8594; QR &#8594; PHONE</text>
+    </g>
+    <text x="0" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#6b6c6f">MIT · Python 3.10+ · Textual · yt-dlp + Deno · 26 offline tests</text>
+  </g>
+
+  <!-- right: proof — terminal + QR motif -->
+  <g id="project-proof" transform="translate(730 44)">
+    <rect x="0" y="0" width="414" height="292" rx="14" fill="#12151d" stroke="#00ffa3" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="28" cy="26" r="7" fill="#ff5f57"/>
+    <circle cx="50" cy="26" r="7" fill="#febc2e"/>
+    <circle cx="72" cy="26" r="7" fill="#28c840"/>
+    <text x="100" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#6b6c6f">ytphone — LINK · PROGRESS · SERVE</text>
+    <line x1="0" y1="48" x2="414" y2="48" stroke="#1a1e29" stroke-width="2"/>
+
+    <text x="24" y="86" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" fill="#f4f2ed">paste link &#8594; <tspan fill="#00ffa3" font-weight="bold">GO &#9656;</tspan></text>
+    <rect x="24" y="102" width="366" height="14" rx="7" fill="#1a1e29"/>
+    <rect x="24" y="102" width="228" height="14" rx="7" fill="url(#bannerGrad)"/>
+    <text x="24" y="142" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#a4a4a2">TRACK <tspan fill="#f4f2ed" font-weight="bold">4/12 · 62%</tspan>   SPEED <tspan fill="#f4f2ed" font-weight="bold">3.20 MiB/s</tspan></text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" letter-spacing="2">
+      <text x="24" y="188" fill="#f4f2ed">█▄▀ █▀▄ ▄█▀</text>
+      <text x="24" y="216" fill="#7c5cff">▀█▄ ▄▀█ █▄▀</text>
+      <text x="24" y="244" fill="#00ffa3">▄▀█ █▄▀ ▀▄█</text>
+    </g>
+    <text x="210" y="188" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" fill="#f4f2ed">SCAN WITH</text>
+    <text x="210" y="216" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" fill="#f4f2ed">YOUR PHONE</text>
+    <text x="210" y="244" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#ffb020">same Wi-Fi · tap to save</text>
+  </g>
+</svg>

@@ -1,17 +1,62 @@
-<div align="center">
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="ytphone — YouTube to your phone over Wi-Fi. No cables, no cloud, no app.">
+</p>
 
 # ytphone
 
 **YouTube → your phone, over Wi-Fi. No cables, no cloud, no app.**
 
-Paste a video or playlist link. It downloads, converts to MP3 (or MP4), and shows a QR code.<br>
+Paste a video or playlist link. It downloads, converts to MP3 (or MP4), and shows a QR code.
 Scan it with your phone camera and the file lands in your downloads.
 
-![ytphone screenshot](docs/screenshot.svg)
+> Motion version of the hero: [`assets/readme/hero.gif`](./assets/readme/hero.gif) (same story, animated phases —
+> static SVG above stays the fallback).
 
-</div>
+## Proof
 
----
+Real TUI panels captured offline with the Textual pilot (staged data, no network):
+
+<p align="center">
+  <img src="./assets/readme/state-link.svg" width="100%" alt="LINK state: paste a YouTube video or playlist link and press Enter">
+</p>
+
+| LINK | PROGRESS | SERVE |
+|---|---|---|
+| Paste a link, press Enter. MP3/MP4 toggle, cookie picker, GO. | Track count, %, speed, ETA, live yt-dlp log. The 2-second rule names stalls instead of spinning. | QR code + LAN link. Phone must be on the same Wi-Fi. Tap to download, `q` when done. |
+
+<p align="center">
+  <img src="./assets/readme/state-progress.svg" width="100%" alt="PROGRESS state: track 4 of 12 at 62 percent with speed and ETA plus live details">
+</p>
+
+<p align="center">
+  <img src="./assets/readme/state-serve.svg" width="100%" alt="SERVE state: QR code and LAN link for the phone to scan, staged illustrative address">
+</p>
+
+*`state-serve.svg` uses a staged illustrative address. Your run shows your real LAN address (see `ytphone --doctor`).*
+
+## How it works
+
+<p align="center">
+  <img src="./assets/readme/workflow.svg" width="100%" alt="How ytphone works: link to download with yt-dlp and Deno, convert with ffmpeg, pack a zip, serve on the LAN, scan the QR with the phone">
+</p>
+
+```
+link ─► yt-dlp (+ Deno solves YouTube's JS challenge) ─► ffmpeg (MP3 + cover art + tags)
+     ─► zip (stored, no recompression) ─► tiny HTTP server on your LAN ─► QR code ─► phone
+```
+
+- **UI:** [Textual](https://textual.textualize.io) — one file: [`ytphone.py`](ytphone.py)
+- **Downloads:** [yt-dlp](https://github.com/yt-dlp/yt-dlp) with `yt-dlp-ejs` and [Deno](https://deno.com) for YouTube's 2025+ JS challenges
+- **Wi-Fi address:** picks your real Wi-Fi/Ethernet adapter and skips WSL, Hyper-V and VPN adapters
+- **Phone transfers resume:** the server supports `Range` requests, so a dropped 300 MB zip carries on where it stopped
+
+## It never just spins
+
+Progress screens that sit on a spinner or freeze at 43% are the worst. ytphone always shows you what's going on:
+
+- **Live details panel:** every line yt-dlp prints, timestamped, plus time since the last event, bytes received, fragments, retries, current stage, and whether the worker is alive.
+- **2-second rule:** if nothing happens for more than 2 seconds, the spinner stops and you get `⚠ nothing new for 6.2s · last: …` with what it's waiting on. The warning turns yellow, then orange, then red.
+- **Built-in resilience:** silent connections time out after 20s and are retried (up to 10×). Throttled downloads are restarted automatically. A bad track never stops the batch.
 
 ## Install
 
@@ -85,15 +130,6 @@ downloads/                       (~/Downloads/ytphone when installed as a tool)
 | `n` | Start a new download (from the QR screen) |
 | `q` | Quit |
 
-## It never just spins
-
-Progress screens that sit on a spinner or freeze at 43% are the worst. ytphone always shows you what's going on:
-
-- **Live details panel:** every line yt-dlp prints, timestamped, plus time since the last event, bytes received, fragments, retries, current stage, and whether the worker is alive.
-- **2-second rule:** if nothing happens for more than 2 seconds, the spinner stops and you get `⚠ nothing new for 6.2s · last: …` with what it's waiting on. The warning turns yellow, then orange, then red.
-- **Built-in resilience:** silent connections time out after 20s and are retried (up to 10×). Throttled downloads are restarted automatically. A bad track never stops the batch.
-- **Phone transfers resume:** the server supports `Range` requests, so a dropped 300 MB zip carries on where it stopped.
-
 ## Troubleshooting
 
 | Problem | Fix |
@@ -105,29 +141,21 @@ Progress screens that sit on a spinner or freeze at 43% are the worst. ytphone a
 | **ffmpeg missing** | `winget install Gyan.FFmpeg`, then run `ytphone --doctor`. |
 | **Anything else** | Run `ytphone --doctor` and open an issue with its output and the Details panel text. |
 
-## How it works
-
-```
-link ─► yt-dlp (+ Deno solves YouTube's JS challenge) ─► ffmpeg (MP3 + cover art + tags)
-     ─► zip (stored, no recompression) ─► tiny HTTP server on your LAN ─► QR code ─► phone
-```
-
-- **UI:** [Textual](https://textual.textualize.io)
-- **Downloads:** [yt-dlp](https://github.com/yt-dlp/yt-dlp) with `yt-dlp-ejs` and [Deno](https://deno.com) for YouTube's 2025+ JS challenges
-- **Wi-Fi address:** picks your real Wi-Fi/Ethernet adapter and skips WSL, Hyper-V and VPN adapters
-- **The whole app** is one file: [`ytphone.py`](ytphone.py)
-
 ## Development
 
 ```powershell
 git clone https://github.com/notnotnotnoone/ytphone
 cd ytphone
 uv run ytphone          # run from source (saves to .\downloads)
-uv run pytest           # offline tests
+uv run pytest           # offline tests, no network
 uv run ruff check .
 ```
 
 `run.bat` does the same as `uv run ytphone` and opens it in Windows Terminal, if you'd rather double-click.
+
+README visuals live in [`assets/readme/`](assets/readme/): `hero.svg` (static source and fallback),
+`hero.gif` + `hero-motion.json` (approved motion), `workflow.svg`, and `state-*.svg` proof panels.
+The previous `docs/screenshot.svg` is superseded but left in place.
 
 ## Legal
 
